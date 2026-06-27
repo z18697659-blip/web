@@ -1,497 +1,542 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>For you bestie</title>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg: #e8e0f0;
-      --surface: #e8e0f0;
-      --shadow-light: #ffffff;
-      --shadow-dark: #c5bad4;
-      --pink: #f4a7c3;
-      --lavender: #b9a4d8;
-      --cream: #f9f3ff;
-      --text: #6b5b7b;
-      --text-light: #9b8aab;
-      --accent: #e88fbf;
-      --heart: #f48fb1;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+/* ─── TOKENS ─── */
+:root {
+  --bg:           #e6ddf2;
+  --shadow-up:    #ffffff;
+  --shadow-dn:    #c2b5d8;
+  --accent:       #9b7ec8;
+  --accent-soft:  #b49fd8;
+  --accent-glow:  rgba(155,126,200,0.18);
+  --text:         #4a3f5c;
+  --text-soft:    #7a6b8a;
+  --text-faint:   #a090b8;
+}
+[data-theme="dark"] {
+  --bg:           #1c1528;
+  --shadow-up:    #2c2240;
+  --shadow-dn:    #0c0914;
+  --accent:       #c4a0f0;
+  --accent-soft:  #a07ed0;
+  --accent-glow:  rgba(196,160,240,0.14);
+  --text:         #ede0ff;
+  --text-soft:    #b0a0cc;
+  --text-faint:   #6a5c80;
+}
 
-    body {
-      background: var(--bg);
-      font-family: 'Nunito', sans-serif;
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-      cursor: default;
-    }
+/* ─── RESET ─── */
+*, *::before, *::after {
+  box-sizing: border-box; margin: 0; padding: 0;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition: background 0.45s, color 0.45s;
+}
 
-    /* Custom Cursor */
-    .cursor {
-      width: 18px; height: 18px;
-      background: var(--pink);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: transform 0.1s ease, background 0.3s;
-      box-shadow: 0 0 10px var(--pink);
-    }
-    .cursor-trail {
-      width: 8px; height: 8px;
-      background: var(--lavender);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: left 0.15s ease, top 0.15s ease;
-      opacity: 0.6;
-    }
+/* ─── NEU HELPERS ─── */
+.neu-raised {
+  background: var(--bg);
+  box-shadow: 8px 8px 20px var(--shadow-dn), -8px -8px 20px var(--shadow-up);
+  transition: box-shadow 0.3s, background 0.45s;
+}
+.neu-inset {
+  background: var(--bg);
+  box-shadow: inset 5px 5px 12px var(--shadow-dn), inset -5px -5px 12px var(--shadow-up);
+  transition: box-shadow 0.3s, background 0.45s;
+}
 
-    /* Floating Stars */
-    .stars-bg {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .star {
-      position: absolute;
-      font-size: 14px;
-      animation: floatStar linear infinite;
-      opacity: 0;
-    }
-    @keyframes floatStar {
-      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-      10%  { opacity: 0.6; }
-      90%  { opacity: 0.4; }
-      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
-    }
+/* ─── THEME TOGGLE ─── */
+.toggle {
+  position: fixed; top: 1rem; right: 1rem; z-index: 900;
+  width: 44px; height: 44px; border: none; border-radius: 50%;
+  cursor: pointer; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.toggle:active { box-shadow: inset 3px 3px 8px var(--shadow-dn), inset -3px -3px 8px var(--shadow-up) !important; }
 
-    /* Layout */
-    .page {
-      position: relative;
-      z-index: 1;
-      padding: 24px 18px 60px;
-      width: min(100%, 560px);
-      max-width: 560px;
-      margin: 0 auto;
-    }
+/* ─── HERO ─── */
+.hero {
+  min-height: 100dvh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 3rem 1.5rem 2rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
 
-    /* Neumorphic card */
-    .neu-card {
-      background: var(--surface);
-      border-radius: 28px;
-      box-shadow:
-        8px 8px 18px var(--shadow-dark),
-        -8px -8px 18px var(--shadow-light);
-      padding: 26px 20px;
-      margin-bottom: 22px;
-    }
-    .neu-inset {
-      background: var(--surface);
-      border-radius: 20px;
-      box-shadow:
-        inset 5px 5px 12px var(--shadow-dark),
-        inset -5px -5px 12px var(--shadow-light);
-      padding: 20px 22px;
-    }
-    .neu-pill {
-      background: var(--surface);
-      border-radius: 50px;
-      box-shadow:
-        4px 4px 10px var(--shadow-dark),
-        -4px -4px 10px var(--shadow-light);
-      display: inline-block;
-      padding: 8px 20px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-light);
-      letter-spacing: 0.05em;
-    }
+/* starfield */
+#stars { position: absolute; inset: 0; pointer-events: none; }
+.star {
+  position: absolute; border-radius: 50%;
+  opacity: 0; animation: twinkle var(--d,3s) ease-in-out infinite var(--delay,0s);
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0; transform: scale(1); }
+  50%      { opacity: 0.85; transform: scale(1.6); }
+}
 
-    /* ── HERO ── */
-    .hero {
-      text-align: center;
-      padding: 36px 18px 28px;
-    }
-    .star-crown {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 16px;
-      font-size: 22px;
-      animation: twinkle 2s ease-in-out infinite alternate;
-    }
-    @keyframes twinkle {
-      0%   { opacity: 0.6; transform: scale(0.95); }
-      100% { opacity: 1;   transform: scale(1.05); }
-    }
-    .hero-name {
-      font-family: 'Pacifico', cursive;
-      font-size: clamp(42px, 12vw, 72px);
-      background: linear-gradient(135deg, #d084b0, #9b70cc, #e8a0c8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1.1;
-      letter-spacing: -1px;
-      filter: drop-shadow(2px 3px 0px rgba(180,140,210,0.25));
-    }
-    .hero-tagline {
-      margin-top: 12px;
-      font-size: 14px;
-      color: var(--text-light);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-    .hero-stars-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 18px;
-      font-size: 18px;
-    }
-    .star-bounce {
-      display: inline-block;
-      animation: starBounce 1.6s ease-in-out infinite;
-    }
-    .star-bounce:nth-child(2) { animation-delay: 0.2s; }
-    .star-bounce:nth-child(3) { animation-delay: 0.4s; }
-    .star-bounce:nth-child(4) { animation-delay: 0.6s; }
-    .star-bounce:nth-child(5) { animation-delay: 0.8s; }
-    @keyframes starBounce {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(-7px); }
-    }
+/* moon */
+.moon {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #f5eeff, #c8a8e8);
+  margin-bottom: 2rem;
+  animation: float 4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+.neu-moon {
+  box-shadow:
+    6px 6px 18px var(--shadow-dn),
+    -6px -6px 18px var(--shadow-up),
+    0 0 36px rgba(155,126,200,0.28);
+}
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-11px); } }
 
-    /* ── GET WELL ── */
-    .getwell .section-label {
-      margin-bottom: 18px;
-    }
-    .getwell-emoji {
-      font-size: 48px;
-      text-align: center;
-      display: block;
-      margin-bottom: 14px;
-      animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50%       { transform: scale(1.12); }
-    }
-    .getwell-title {
-      font-family: 'Pacifico', cursive;
-      font-size: 22px;
-      color: var(--accent);
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .getwell-text {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--text);
-      text-align: center;
-    }
-    .floating-hearts {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-      font-size: 20px;
-    }
-    .heart-float {
-      display: inline-block;
-      animation: heartFloat 2.2s ease-in-out infinite;
-    }
-    .heart-float:nth-child(2) { animation-delay: 0.3s; }
-    .heart-float:nth-child(3) { animation-delay: 0.6s; }
-    .heart-float:nth-child(4) { animation-delay: 0.9s; }
-    @keyframes heartFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50%       { transform: translateY(-10px) scale(1.15); }
-    }
+/* hero text */
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.2; margin-bottom: 0.7rem;
+  color: var(--text);
+}
+.hero-title em { color: var(--accent); font-style: italic; }
+.hero-sub {
+  font-size: 0.97rem; color: var(--text-soft);
+  line-height: 1.75; max-width: 300px; margin-bottom: 2.2rem;
+}
 
-    /* ── FRIENDSHIP ── */
-    .friendship .section-label {
-      margin-bottom: 18px;
-    }
-    .friendship-title {
-      font-family: 'Pacifico', cursive;
-      font-size: 20px;
-      color: var(--lavender);
-      margin-bottom: 14px;
-    }
-    .friendship-note {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--text);
-    }
-    .friendship-note p { margin-bottom: 14px; }
-    .friendship-note p:last-child { margin-bottom: 0; }
+/* ─── SLEEPING GIRL ─── */
+.sleep-scene {
+  width: 240px; height: 185px;
+  position: relative; margin: 0 auto 2.2rem;
+}
+.sleep-scene svg { width: 100%; height: 100%; }
+.pillow-glow {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  width: 130px; height: 24px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(180,159,216,0.35), transparent 70%);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+.zzz {
+  position: absolute; font-family: 'Playfair Display', serif; font-weight: 700;
+  color: var(--accent-soft); opacity: 0;
+  animation: floatZ 3s ease-in-out infinite;
+}
+.zzz-1 { font-size: 0.95rem; bottom: 60px; right: 46px; animation-delay: 0s; }
+.zzz-2 { font-size: 1.2rem;  bottom: 78px; right: 26px; animation-delay: 0.9s; }
+.zzz-3 { font-size: 1.5rem;  bottom: 98px; right: 8px;  animation-delay: 1.8s; }
+@keyframes floatZ {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.7); }
+  35%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-10px, -28px) scale(1.1); }
+}
+#girl-chest {
+  animation: breathe 3.2s ease-in-out infinite;
+  transform-origin: 130px 118px;
+}
+@keyframes breathe { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.045); } }
 
-    .highlight-pill {
-      display: inline-block;
-      background: linear-gradient(135deg, #f4c6d8, #d4b8f0);
-      border-radius: 50px;
-      padding: 4px 14px;
-      font-weight: 800;
-      font-size: 14px;
-      color: #7a5a9a;
-    }
+/* ─── NEU BUTTON ─── */
+.neu-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 1.9rem; border: none; border-radius: 50px;
+  font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 700;
+  color: var(--accent); cursor: pointer; text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.neu-btn:active {
+  box-shadow: inset 4px 4px 10px var(--shadow-dn), inset -4px -4px 10px var(--shadow-up) !important;
+  color: var(--accent-soft);
+}
 
-    .sign-off {
-      margin-top: 22px;
-      text-align: right;
-      font-family: 'Pacifico', cursive;
-      font-size: 18px;
-      color: var(--accent);
-    }
+/* ─── SECTIONS ─── */
+.section {
+  max-width: 420px; margin: 0 auto;
+  padding: 0 1.4rem 2.5rem;
+}
 
-    /* Section label */
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-label span {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-light);
-    }
-    .label-line {
-      flex: 1;
-      height: 1.5px;
-      background: linear-gradient(to right, var(--shadow-dark), transparent);
-      border-radius: 2px;
-    }
+/* ─── CARDS ─── */
+.card {
+  border-radius: 24px; padding: 2rem 1.7rem;
+  margin-bottom: 1.4rem;
+}
 
-    /* ── WHATSAPP BUTTON ── */
-    .wa-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #25D366, #128C7E);
-      color: white;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
-      font-size: 14px;
-      padding: 14px 22px;
-      border-radius: 50px;
-      text-decoration: none;
-      box-shadow:
-        6px 6px 14px var(--shadow-dark),
-        -4px -4px 10px var(--shadow-light),
-        0 4px 20px rgba(37, 211, 102, 0.35);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      letter-spacing: 0.02em;
-      width: 100%;
-      max-width: 240px;
-    }
-    .wa-button:active,
-    .wa-button:hover {
-      transform: scale(1.05) translateY(-2px);
-      box-shadow:
-        8px 8px 18px var(--shadow-dark),
-        -4px -4px 10px var(--shadow-light),
-        0 8px 28px rgba(37, 211, 102, 0.45);
-    }
+/* section eyebrow */
+.eyebrow {
+  display: inline-block; padding: 0.28rem 0.85rem;
+  border-radius: 50px; font-size: 0.72rem;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--accent); font-weight: 700;
+  margin-bottom: 1.1rem;
+}
 
-    /* Footer */
-    .footer {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-light);
-      font-weight: 600;
-      padding-top: 10px;
-    }
-    .footer span { font-size: 16px; }
+/* divider */
+.divider {
+  display: flex; align-items: center; gap: 0.8rem;
+  color: var(--text-faint); font-size: 0.74rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--shadow-up), transparent);
+}
 
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+/* ─── COUNTDOWN ─── */
+.countdown-label {
+  font-size: 0.82rem; color: var(--text-faint);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  text-align: center; margin-bottom: 1.2rem;
+}
+.countdown-grid {
+  display: flex; gap: 0.9rem; justify-content: center;
+}
+.cd-unit { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.cd-num {
+  width: 68px; height: 68px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.85rem; font-weight: 700;
+  color: var(--accent); border-radius: 18px;
+}
+.cd-tag {
+  font-size: 0.68rem; color: var(--text-faint);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
 
-    @media (max-width: 480px) {
-      .page { padding: 16px 12px 48px; }
-      .neu-card { padding: 22px 16px; border-radius: 22px; }
-      .hero { padding: 30px 14px 24px; }
-      .hero-name { font-size: clamp(36px, 13vw, 54px); }
-      .hero-tagline { font-size: 13px; }
-      .getwell-title { font-size: 20px; }
-      .getwell-text, .friendship-note { font-size: 13.5px; }
-      .friendship-title { font-size: 18px; }
-      .wa-button { padding: 13px 18px; font-size: 13.5px; }
-    }
+/* ─── MORNING BOX ─── */
+.morning-box {
+  display: none; text-align: center;
+  animation: popIn 0.55s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes popIn {
+  from { transform: scale(0.82); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+.morning-box .sun {
+  font-size: 3.2rem; display: block; margin-bottom: 1rem;
+  animation: spinSun 9s linear infinite;
+}
+@keyframes spinSun { to { transform: rotate(360deg); } }
+.morning-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem; color: var(--text); margin-bottom: 0.8rem;
+}
+.morning-box p { color: var(--text-soft); line-height: 1.8; font-size: 0.96rem; }
 
-    @media (hover: none) and (pointer: coarse) {
-      .cursor, .cursor-trail { display: none; }
-      body { cursor: auto; }
-    }
-  </style>
+/* morning open btn */
+#morning-btn-wrap { text-align: center; margin-top: 1.4rem; display: none; }
+
+/* ─── MODAL ─── */
+.overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(12, 8, 24, 0.72);
+  backdrop-filter: blur(7px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.38s;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  border-radius: 28px; padding: 2.4rem 2rem;
+  max-width: 360px; width: 100%;
+  text-align: center;
+  transform: translateY(26px);
+  transition: transform 0.38s;
+}
+.overlay.open .modal { transform: translateY(0); }
+.modal-icon { font-size: 2.8rem; margin-bottom: 1rem; display: block; }
+.modal h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem; margin-bottom: 0.75rem; color: var(--text);
+}
+.modal p {
+  color: var(--text-soft); line-height: 1.8;
+  font-size: 0.95rem; margin-bottom: 1.6rem;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  text-align: center; padding: 1.5rem 0 3rem;
+  color: var(--text-faint); font-size: 0.84rem;
+}
+.footer-hearts { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+.footer-hearts span {
+  font-size: 1.2rem; display: inline-block;
+  animation: heartFloat 2.2s ease-in-out infinite;
+}
+.footer-hearts span:nth-child(2) { animation-delay: 0.3s; }
+.footer-hearts span:nth-child(3) { animation-delay: 0.6s; }
+@keyframes heartFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+/* ─── REVEAL ANIM ─── */
+.reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.shown { opacity: 1; transform: translateY(0); }
+
+/* ─── SCENE STARS ─── */
+.scene-star {
+  position: absolute; width: 4px; height: 4px;
+  background: var(--accent-soft); border-radius: 50%;
+  opacity: 0; animation: twinkle var(--d,2s) ease-in-out infinite var(--delay,0s);
+}
+
+/* ─── MOBILE FINE-TUNE ─── */
+@media (max-width: 380px) {
+  .sleep-scene { width: 210px; height: 162px; }
+  .cd-num { width: 58px; height: 58px; font-size: 1.5rem; }
+  .card { padding: 1.5rem 1.2rem; }
+}
+</style>
 </head>
 <body>
 
-  <!-- Custom cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-trail" id="cursorTrail"></div>
+<!-- THEME TOGGLE -->
+<button class="toggle neu-raised" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
 
-  <!-- Floating stars background -->
-  <div class="stars-bg" id="starsBg"></div>
+<!-- ░░░ HERO ░░░ -->
+<section class="hero">
+  <div id="stars"></div>
 
-  <div class="page">
+  <div class="moon neu-moon"></div>
 
-    <!-- HERO -->
-    <div class="neu-card hero reveal">
-      <div class="star-crown">✨ 🌟 ✨</div>
-      <div class="hero-name">Stella</div>
-      <p class="hero-tagline">For our friendship 💜</p>
-      <div class="hero-stars-row">
-        <span class="star-bounce">⭐</span>
-        <span class="star-bounce">💜</span>
-        <span class="star-bounce">🌟</span>
-        <span class="star-bounce">💜</span>
-        <span class="star-bounce">⭐</span>
+  <h1 class="hero-title">For <em>Jeje</em>, 💜</h1>
+  <p class="hero-sub">Open this before you sleep, when you wake up, and whenever you need a little reminder that you're cherished.</p>
+
+  <!-- Sleeping scene -->
+  <div class="sleep-scene">
+    <div class="pillow-glow"></div>
+    <div class="scene-star" style="top:10%;left:8%;--d:2.2s;--delay:0s;"></div>
+    <div class="scene-star" style="top:18%;left:82%;--d:3s;--delay:0.5s;"></div>
+    <div class="scene-star" style="top:5%;left:52%;--d:2.5s;--delay:1s;"></div>
+    <div class="scene-star" style="top:32%;left:4%;--d:1.8s;--delay:0.3s;"></div>
+    <div class="zzz zzz-1">z</div>
+    <div class="zzz zzz-2">z</div>
+    <div class="zzz zzz-3">Z</div>
+    <svg viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- bed -->
+      <rect x="20" y="140" width="220" height="38" rx="12" fill="#d4c4f0" stroke="#c5b8d8" stroke-width="1.5"/>
+      <rect x="30" y="143" width="200" height="10" rx="6" fill="#e4d8f8" opacity="0.6"/>
+      <!-- pillow -->
+      <ellipse cx="80" cy="138" rx="50" ry="16" fill="#ede6f5" stroke="#c5b8d8" stroke-width="1.5"/>
+      <ellipse cx="72" cy="133" rx="22" ry="6" fill="white" opacity="0.4"/>
+      <!-- blanket -->
+      <path d="M60 148 Q130 132 220 148 L220 178 Q130 170 60 178 Z" fill="#b49fd8" stroke="#9b7ec8" stroke-width="1"/>
+      <path d="M65 150 Q130 136 215 150" stroke="#d4c4f0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      <circle cx="100" cy="160" r="2.5" fill="#c8b0e8" opacity="0.5"/>
+      <circle cx="130" cy="155" r="2"   fill="#c8b0e8" opacity="0.5"/>
+      <circle cx="160" cy="163" r="2.5" fill="#c8b0e8" opacity="0.5"/>
+      <circle cx="190" cy="156" r="2"   fill="#c8b0e8" opacity="0.5"/>
+      <!-- arm -->
+      <path d="M62 148 Q74 143 88 146" stroke="#e8c8a8" stroke-width="7" stroke-linecap="round"/>
+      <!-- chest breathing -->
+      <g id="girl-chest"><ellipse cx="130" cy="150" rx="30" ry="10" fill="#b49fd8" opacity="0.3"/></g>
+      <!-- head -->
+      <rect x="73" y="112" width="16" height="16" rx="6" fill="#e8c8a8"/>
+      <ellipse cx="81" cy="104" rx="28" ry="26" fill="#f0d8b8"/>
+      <ellipse cx="81" cy="108" rx="26" ry="18" fill="#e8c8a8" opacity="0.3"/>
+      <!-- hair -->
+      <path d="M54 90 Q44 80 50 65 Q55 50 70 48 Q81 45 92 48 Q107 50 112 65 Q118 82 108 94" fill="#5c3d2e"/>
+      <path d="M54 90 Q40 105 42 125 Q44 140 56 142" stroke="#5c3d2e" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path d="M108 94 Q118 108 114 126 Q112 138 105 140" stroke="#5c3d2e" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <!-- eyebrows -->
+      <path d="M62 54 Q72 48 82 50" stroke="#8b6040" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+      <!-- closed eyes -->
+      <path d="M68 96 Q73 100 78 96" stroke="#5c3d2e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <line x1="69" y1="96" x2="67" y2="93" stroke="#5c3d2e" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="77" y1="96" x2="78" y2="93" stroke="#5c3d2e" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M84 96 Q89 100 94 96" stroke="#5c3d2e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <line x1="85" y1="96" x2="83" y2="93" stroke="#5c3d2e" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="93" y1="96" x2="94" y2="93" stroke="#5c3d2e" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- nose + smile -->
+      <path d="M80 104 Q81 107 82 104" stroke="#c8a888" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M75 110 Q81 115 87 110" stroke="#d4808a" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- cheeks -->
+      <ellipse cx="66" cy="106" rx="7" ry="4" fill="#f0a0b0" opacity="0.35"/>
+      <ellipse cx="96" cy="106" rx="7" ry="4" fill="#f0a0b0" opacity="0.35"/>
+      <!-- heart -->
+      <path d="M81 74 C81 72 79 70 77 72 C75 70 73 72 73 74 C73 77 78 81 81 83 C84 81 89 77 89 74 C89 72 87 70 85 72 C83 70 81 72 81 74 Z" fill="#e8a0c8" opacity="0.8">
+        <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.5s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="scale" values="1;1.15;1" dur="2.5s" repeatCount="indefinite" additive="sum" transformOrigin="81 77"/>
+      </path>
+      <!-- small sparkle -->
+      <circle cx="200" cy="25" r="2.5" fill="#b49fd8" opacity="0.8"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="240" cy="55" r="1.8" fill="#b49fd8" opacity="0.7"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.8s" repeatCount="indefinite"/></circle>
+      <circle cx="210" cy="62" r="1.5" fill="#b49fd8" opacity="0.6"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/></circle>
+    </svg>
+  </div>
+
+  <button class="neu-btn neu-raised" onclick="openModal('gn-modal')">🌙 Read your goodnight message</button>
+</section>
+
+
+<!-- ░░░ GOOD MORNING SECTION ░░░ -->
+<section class="section reveal" id="morning-section">
+  <span class="eyebrow neu-raised">⏰ Good Morning</span>
+  <div class="divider">Unlocks at 8:00 AM</div>
+
+  <div class="card neu-raised">
+
+    <!-- Countdown (shown while waiting) -->
+    <div id="cd-wrap">
+      <p class="countdown-label">⏳ Time until your morning message</p>
+      <div class="countdown-grid">
+        <div class="cd-unit">
+          <div class="cd-num neu-inset" id="cd-h">--</div>
+          <div class="cd-tag">Hours</div>
+        </div>
+        <div class="cd-unit">
+          <div class="cd-num neu-inset" id="cd-m">--</div>
+          <div class="cd-tag">Mins</div>
+        </div>
+        <div class="cd-unit">
+          <div class="cd-num neu-inset" id="cd-s">--</div>
+          <div class="cd-tag">Secs</div>
+        </div>
       </div>
     </div>
 
-    <!-- GET WELL -->
-    <div class="neu-card getwell reveal">
-      <div class="section-label">
-        <span>Get Well Soon</span>
-        <div class="label-line"></div>
-      </div>
-
-      <span class="getwell-emoji">🌸</span>
-      <div class="getwell-title">Feel better, Stella!</div>
-
-      <div class="neu-inset">
-        <p class="getwell-text">
-          Heyyy mambo... I know you are not feeling your best right now.
-          Please rest, drink water, and take it easy.
-          <br/><br/>
-          I’m thinking of you, and I hope you feel better soon. 💜
-          <br/><br/>
-          <em>Get well soon</em> 🌷
-        </p>
-      </div>
-
-      <div class="floating-hearts">
-        <span class="heart-float">🩷</span>
-        <span class="heart-float">💜</span>
-        <span class="heart-float">🩷</span>
-        <span class="heart-float">💜</span>
-      </div>
+    <!-- Open button (shown after unlock time) -->
+    <div id="morning-btn-wrap">
+      <button class="neu-btn neu-raised" onclick="revealMorning()">☀️ Open your morning message</button>
     </div>
 
-    <!-- FRIENDSHIP -->
-    <div class="neu-card friendship reveal">
-      <div class="section-label">
-        <span>From the heart</span>
-        <div class="label-line"></div>
-      </div>
-
-      <div class="friendship-title">Talking to you is my favourite thing 💬</div>
-
-      <div class="neu-inset friendship-note">
-        <p>
-          Stella, I don't think you fully realise how much I love our
-          conversations. Like genuinely — talking to you is something I
-          <span class="highlight-pill">look forward to</span> every single time.
-        </p>
-       
-        <p>
-          So heal up fast😂 kumbuka pia tunashidana kuwatch movies although kwa sasa umeshikilia kikombe😂✨
-        </p>
-      </div>
-
-      <div class="sign-off">— your friend, always 💜</div>
-    </div>
-
-    <!-- WHATSAPP -->
-    <div class="neu-card whatsapp-section reveal">
-      <div class="section-label">
-        <span>Say Hello</span>
-        <div class="label-line"></div>
-      </div>
-
-      <div style="text-align:center; margin-top: 10px;">
-        <div style="font-size: 44px; margin-bottom: 12px; animation: pulse 2s ease-in-out infinite;">💬</div>
-        <div class="friendship-title" style="font-size: 20px; margin-bottom: 10px;">Want to talk? I’m here 🥰</div>
-
-        <a href="https://wa.me/254755893603?text=Hey" target="_blank" class="wa-button">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="22" height="22">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
-          Message me
-        </a>
-      </div>
-    </div>
-
-    <div class="footer">
-      Made with love for <strong>you</strong> 🌟
-      <br/><span>✨ 💜 ✨</span>
+    <!-- Morning message (revealed on tap) -->
+    <div class="morning-box" id="morning-box">
+      <span class="sun">☀️</span>
+      <h2>Good morning,...🌸</h2>
+      <p>
+        Heyy... Today is a brand new day, and it's already better just because you're in it. ☀️<br/><br/>
+        I hope you woke up to warmth — umeamka salama na furaha 🤭<br/><br/>
+        Have the most wonderful day. You deserve it, always 💜<br/>
+        Kuwa na siku njema 😊
+      </p>
     </div>
 
   </div>
+</section>
 
-  <script>
-    // Cursor
-    const cursor = document.getElementById('cursor');
-    const trail  = document.getElementById('cursorTrail');
-    document.addEventListener('mousemove', e => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top  = e.clientY + 'px';
-      setTimeout(() => {
-        trail.style.left = e.clientX + 'px';
-        trail.style.top  = e.clientY + 'px';
-      }, 80);
-    });
 
-    // Floating background stars
-    const emojis = ['✨','🌟','⭐','💜','🩷','🌸','🌷'];
-    const bg = document.getElementById('starsBg');
-    for (let i = 0; i < 18; i++) {
-      const s = document.createElement('div');
-      s.className = 'star';
-      s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      s.style.left     = Math.random() * 100 + 'vw';
-      s.style.fontSize = (10 + Math.random() * 14) + 'px';
-      const dur = 8 + Math.random() * 12;
-      s.style.animationDuration = dur + 's';
-      s.style.animationDelay   = (Math.random() * dur) + 's';
-      bg.appendChild(s);
-    }
+<!-- ░░░ FOOTER ░░░ -->
+<div class="footer reveal">
+  <div class="footer-hearts">
+    <span>💜</span><span>🌸</span><span>✨</span>
+  </div>
+  <p><em>just for you,😊</em></p>
+</div>
 
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(r => observer.observe(r));
-  </script>
+
+<!-- ░░░ GOODNIGHT MODAL ░░░ -->
+<div class="overlay" id="gn-modal">
+  <div class="modal neu-raised">
+    <span class="modal-icon">🌙✨</span>
+    <h2>Goodnight, Angie...</h2>
+    <p>
+      Before you close your eyes tonight — before ulale — nataka ujue kuwa you are so wonderful.<br/><br/>
+      Sleep well, dream sweetly, and let tomorrow be kind to you.<br/>
+      You deserve every peaceful moment. 💜
+    </p>
+    <button class="neu-btn neu-raised" onclick="closeModal('gn-modal')">Close 🌸</button>
+  </div>
+</div>
+
+
+<script>
+// ── THEME ──
+const html = document.documentElement;
+const toggleBtn = document.getElementById('theme-toggle');
+
+function toggleTheme() {
+  const dark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', dark ? 'light' : 'dark');
+  toggleBtn.textContent = dark ? '🌙' : '☀️';
+  renderStars();
+}
+
+// ── STARS ──
+function renderStars() {
+  const el = document.getElementById('stars');
+  el.innerHTML = '';
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = 2 + Math.random() * 2.5;
+    s.style.cssText = `
+      top:${Math.random()*88}%; left:${Math.random()*100}%;
+      --d:${2+Math.random()*4}s; --delay:${Math.random()*6}s;
+      width:${size}px; height:${size}px;
+      background:${isDark ? '#c4a0f0' : '#b49fd8'};
+    `;
+    el.appendChild(s);
+  }
+}
+renderStars();
+
+// ── MODALS ──
+function openModal(id)  { document.getElementById(id).classList.add('open');    document.body.style.overflow = 'hidden'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); });
+});
+
+// ── COUNTDOWN → target: next 8 AM ──
+function nextTarget() {
+  const now  = new Date();
+  const t    = new Date(now);
+  t.setHours(8, 0, 0, 0);
+  if (now >= t) t.setDate(t.getDate() + 1); // already past 8am today → tomorrow
+  return t;
+}
+
+const TARGET = nextTarget();
+
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function tick() {
+  const diff = TARGET - new Date();
+  if (diff <= 0) {
+    document.getElementById('cd-wrap').style.display         = 'none';
+    document.getElementById('morning-btn-wrap').style.display = 'block';
+    return;
+  }
+  const s = Math.floor(diff / 1000);
+  document.getElementById('cd-h').textContent = pad(Math.floor(s / 3600));
+  document.getElementById('cd-m').textContent = pad(Math.floor((s % 3600) / 60));
+  document.getElementById('cd-s').textContent = pad(s % 60);
+}
+tick();
+setInterval(tick, 1000);
+
+// ── MORNING REVEAL ──
+function revealMorning() {
+  document.getElementById('morning-btn-wrap').style.display = 'none';
+  document.getElementById('morning-box').style.display      = 'block';
+}
+
+// ── SCROLL REVEAL ──
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
